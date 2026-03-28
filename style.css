@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #0a1f44;
+    color: white;
+}
+
+/* --- NAVBAR (Same for both pages) --- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 50px;
+    background-color: #081633;
+    align-items: center;
+}
+
+nav h2 { color: white; }
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li { margin-left: 20px; }
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover, nav ul li a.active {
+    background-color: white;
+    color: #0a1f44;
+}
+
+/* --- HOME PAGE / HERO SECTION (Restore) --- */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.profile-container img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+.hero h1 { font-size: 32px; margin-bottom: 10px; }
+.hero h3 { margin-bottom: 15px; }
+.hero p { max-width: 600px; margin: auto; line-height: 1.6; }
+
+/* --- ABOUT PAGE SECTION (Fixed & Isolated) --- */
+.about {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.8;
+}
+
+.about h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.about h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #4da6ff; /* Heading light blue */
+}
+
+/* About page ki list ko box look dena */
+.about ul {
+    list-style: none; 
+    margin-bottom: 20px;
+}
+
+.about ul li {
+    background: rgba(255, 255, 255, 0.1); 
+    margin-bottom: 8px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border-left: 4px solid #4da6ff;
+}
+
+/* About page links - Special Fix for White Color */
+.about a {
+    color: white;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+.about a:hover {
+    color: #4da6ff;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+    nav { flex-direction: column; text-align: center; padding: 20px; }
+    nav ul { flex-direction: column; margin-top: 10px; }
+    nav ul li { margin: 10px 0; }
+}
+/* --- SERVICES SECTION --- */
+.services-section {
+    padding: 40px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.service-card {
+    background: #081633; /* Slightly darker than body */
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.4s ease;
+    text-align: center;
+}
+
+.service-card h3 {
+    color: #4da6ff; /* Wahi light blue color */
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.service-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* Hover Effect: Card thoda glow karega */
+.service-card:hover {
+    transform: translateY(-10px);
+    border-color: #4da6ff;
+    box-shadow: 0 10px 20px rgba(77, 166, 255, 0.2);
+}
+/* --- CONTACT SECTION STYLING --- */
+.contact-section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+    animation: fadeIn 0.8s ease-in; /* Halka sa entrance animation */
+}
+
+.contact-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+/* Left Side: Info Boxes */
+.contact-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-box {
+    background: #081633;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #4da6ff; /* Aapka favorite light blue color */
+    transition: 0.3s;
+}
+
+.info-box:hover {
+    transform: translateX(10px);
+    background: #0d2552;
+}
+
+.info-box h3 {
+    color: #4da6ff;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.info-box p {
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+/* Right Side: Contact Form */
+.contact-form {
+    flex: 1.5;
+    background: #081633;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #0a1f44;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Input Focus Effect */
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    border-color: #4da6ff;
+    background: #112a5a;
+    box-shadow: 0 0 10px rgba(77, 166, 255, 0.2);
+}
+
+/* Submit Button Style */
+.contact-form .btn {
+    width: 100%;
+    padding: 15px;
+    background: #4da6ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contact-form .btn:hover {
+    background: white;
+    color: #0a1f44;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(77, 166, 255, 0.4);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media (max-width: 850px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    
+    .contact-info, .contact-form {
+        width: 100%;
+    }
+}
+/* Sticky Navbar */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Reduce space between sections */
+section {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+}
